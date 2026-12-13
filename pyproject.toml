@@ -1,0 +1,32 @@
+[project]
+name = "elton-johng"
+version = "1.0.0"
+description = "A Discord bot that runs in a single server and plays audio from YouTube in voice channels"
+readme = "README.md"
+authors = [{ name = "wmoreside", email = "will.moreside@proton.me" }]
+requires-python = ">=3.14"
+dependencies = [
+    "davey>=0.1.0,<0.2.0",
+    "discord-py[voice]>=2.7.1",
+    "python-dotenv>=1.2.4",
+    "yt-dlp[default]>=2026.12.12",
+]
+
+[project.scripts]
+elton-johng = "elton_johng:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0", "ruff>=0.17.7", "ty>=1.4.0"]
+
+[tool.pytest]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+faulthandler_exit_on_timeout = true
+faulthandler_timeout = 10
+
+[tool.ruff]
+line-length = 120
