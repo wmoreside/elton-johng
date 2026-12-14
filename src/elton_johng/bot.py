@@ -3,6 +3,7 @@ from discord.abc import Snowflake
 from discord.ext import commands
 
 from elton_johng.playback_cog import PlaybackCog
+from elton_johng.playback_manager import PlaybackManager
 
 
 class EltonJohng(commands.Bot):
@@ -15,5 +16,7 @@ class EltonJohng(commands.Bot):
         self.guild = guild
 
     async def setup_hook(self) -> None:
-        await self.add_cog(PlaybackCog(), guild=self.guild)
+        playback_manager = PlaybackManager()
+        playback_cog = PlaybackCog(playback_manager)
+        await self.add_cog(playback_cog, guild=self.guild)
         await self.tree.sync(guild=self.guild)
